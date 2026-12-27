@@ -1,0 +1,51 @@
+from brain import get_reply
+
+
+def main() -> None:
+    mode = "auto"
+    language = "Auto"
+
+    print("=== AINFYN AI CLI (AINFYN TECHNOLOGIES) ===")
+    print("Commands: /mode auto | /mode keywords | /lang auto | /lang kn | /lang en | /exit\n")
+
+    while True:
+        try:
+            user_input = input(f"[{mode}/{language}] ನೀವು: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nನಮಸ್ಕಾರ! CLI ಮುಚ್ಚಲಾಗಿದೆ.")
+            break
+
+        if not user_input:
+            continue
+
+        cmd = user_input.lower()
+        if cmd in {"/exit", "exit", "quit"}:
+            print("ನಮಸ್ಕಾರ! CLI ಮುಚ್ಚಲಾಗಿದೆ.")
+            break
+        if cmd == "/mode auto":
+            mode = "auto"
+            print("Mode -> auto")
+            continue
+        if cmd == "/mode keywords":
+            mode = "keywords"
+            print("Mode -> keywords (offline fallback)")
+            continue
+        if cmd == "/lang auto":
+            language = "Auto"
+            print("Language -> Auto")
+            continue
+        if cmd in {"/lang kn", "/lang kannada"}:
+            language = "ಕನ್ನಡ"
+            print("Language -> ಕನ್ನಡ")
+            continue
+        if cmd in {"/lang en", "/lang english"}:
+            language = "English"
+            print("Language -> English")
+            continue
+
+        reply = get_reply(user_input, mode=mode, language=language)
+        print(f"\nAINFYN AI: {reply}\n")
+
+
+if _name_ == "_main_":
+    main()

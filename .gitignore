@@ -1,0 +1,29 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python cache & build artifacts
+_pycache_/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Local chat history & backups
+chat_history.json
+*_backup.py
+app_backup.py
+
+# Editors & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
