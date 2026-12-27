@@ -7,7 +7,7 @@ from brain import get_reply
 
 st.set_page_config(
     page_title="AINFYN AI",
-    page_icon="🤖",
+    page_icon="icon.png",
     layout="wide",
 )
 
